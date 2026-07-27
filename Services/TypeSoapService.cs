@@ -5,11 +5,11 @@ namespace service_web.Services
 {
     public class TypeSoapService
     {
-        private readonly soap_legacy.TypeServiceClient _client;
+        private readonly TypeServiceClient _client;
 
         public TypeSoapService()
         {
-            _client = new soap_legacy.TypeServiceClient();
+            _client = new TypeServiceClient();
         }
 
         public Task<List<typeDTO>> GetAllTypesAsync() =>
@@ -34,7 +34,7 @@ namespace service_web.Services
             SoapCaller.CallAsync(
                 async () =>
                 {
-                    var soapType = new soap_legacy.typeDTO { nom = dto.nom };
+                    var soapType = new typeDTO { nom = dto.nom };
                     var response = await _client.createTypeAsync(soapType);
                     return new typeDTO { id = response.@return.id, nom = response.@return.nom };
                 },
@@ -44,7 +44,7 @@ namespace service_web.Services
             SoapCaller.CallAsync(
                 async () =>
                 {
-                    var soapType = new soap_legacy.typeDTO { id = dto.id, nom = dto.nom };
+                    var soapType = new typeDTO { id = dto.id, nom = dto.nom };
                     var response = await _client.updateTypeAsync(soapType);
                     return new typeDTO { id = response.@return.id, nom = response.@return.nom };
                 },

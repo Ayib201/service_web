@@ -6,11 +6,11 @@ namespace service_web.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class TypesController : ControllerBase
+    public class TypeController : ControllerBase
     {
         private readonly TypeSoapService _service;
 
-        public TypesController(TypeSoapService service) => _service = service;
+        public TypeController(TypeSoapService service) => _service = service;
 
         [HttpGet]
         public async Task<IActionResult> GetAll()

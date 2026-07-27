@@ -9,7 +9,7 @@ namespace service_web
         {
             var builder = WebApplication.CreateBuilder(args);
             builder.Services.AddScoped<TypeSoapService>();
-
+            builder.Services.AddScoped<ProductSoapService>();
             builder.Services.AddControllers();
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen(); // remplace AddOpenApi()
